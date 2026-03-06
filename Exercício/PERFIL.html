@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PERFIL</title>
+</head>
+<body>
+<style>/* ===== MENU TOPO ===== */
+.menu-topo {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(red);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.menu-container {
+  max-width: 1200px;    
+  margin: auto;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Rock Salt', cursive;
+}
+
+.logo{
+     color: white;
+     font-size: 24px;
+     font-weight: bold;
+     letter-spacing: 1px;
+}
+
+.menu-topo ul {
+  list-style: none;
+  display: flex;
+  gap: 35px;
+  margin: 9;
+  padding: 0;
+}
+
+.menu-topo a {
+position: relative;
+  color: white;
+  text-decoration: none;
+font-size: 17px;
+font-weight: 500;
+padding-bottom: 5px;
+}
+
+.menu-topo a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background-color: white;
+    transition: width 0.3s ease;
+}
+
+.menu-topo a:hover::after {
+    width: 100%;
+}
+
+/* ===== BOTÃO MENU ===== */
+.btn-menu {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background: #dbdbdb;
+  color: rgb(0, 0, 0);
+  border: none;
+  font-size: 22px;
+  padding: 8px 12px;
+  cursor: pointer;
+  z-index: 2000;
+  border-radius: 5px;
+}
+
+/* ===== MENU LATERAL ===== */
+.menu-lateral {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 250px;
+  background: #5a0202;
+  padding-top: 80px; /* por causa do menu do topo */
+  transform: translateX(-100%);
+  transition: 0.3s ease;
+  z-index: 1500;
+}
+
+.menu-lateral ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  text-align: center;
+}
+
+.menu-lateral a {
+  color: rgb(14, 0, 0);
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.menu-lateral a:hover {
+  color: #f3f0ee1a;
+}
+
+/* ===== MENU ABERTO ===== */
+.menu-lateral.ativo {
+  transform: translateX(0);
+}
+
+/* ===== AJUSTE DO CONTEÚDO ===== */
+body {
+  margin: 0;
+}
+
+section {
+  padding-top: 100px; /* espaço por causa do menu topo */
+}
+
+/* ===== AJUSTE DO CONTEÚDO ===== */
+body {
+  margin: 0;
+}
+
+section {
+  padding-top: 100px; /* espaço por causa do menu topo */
+}
+
+body {
+    background-color: rgb(0, 0, 0);
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    margin:0;
+    padding:0;
+}
+
+/* Banner */
+.banner {
+    width: 100%;
+    height: 400px;
+    object-fit: contain
+}
+
+/* Títulos */
+h1 {
+    background: linear-gradient(rgb(0, 0, 0),rgb(226, 8, 8));
+    text-align: center;
+    padding: 15px;
+    font-size: 32px;
+    margin-top: 30px;
+    font-family: 'Rock Salt', cursive; 
+}
+
+/* Seção Destaque */
+.destaque {
+    padding: 40px;
+}
+
+.album {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+h2 {
+  color: #ffffff;
+  text-shadow:
+    0 0 10px #00ffff,
+    0 0 20px #00ffff,
+    0 0 40px #00ffff,
+    0 0 80px #00ffff;
+}
+
+
+.album img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.info h2 {
+    margin-bottom: 10px;
+}
+
+ol {
+    margin-left: 20px;
+}
+
+.artistas {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;  
+}
+
+.img-redonda {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Categorias e Carrossel */
+.categoria {
+    padding: 40px;
+    position: relative;
+}
+
+.galeria {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+}
+
+.galeria::-webkit-scrollbar {
+    display: none;
+}
+
+.galeria img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.galeria img:hover {
+    transform: scale(1.05);
+}
+
+/* Setas laterais */
+.seta {
+    position: absolute;
+    top: 60%;
+    transform: translateY(-50%);
+    background: red;
+    border: none;
+    color: white;
+    font-size: 28px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    align-items: center;
+}
+
+.seta:hover {
+    background: darkred;
+    align-items: center;
+}
+
+.seta.esquerda {
+    left: 10px;
+    align-items: center;
+}
+
+.seta.direita {
+    right: 10px;
+    align-items: center;
+}
+
+/* Conclusão */
+    
+.conclusao:hover {
+        transform: translateY(-5px);
+}
+.conclusao {
+    width: 85%;
+    margin: 40px auto;
+    background-color: red;
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.3s;
+        
+    }
+
+.conclusao h3 {
+    background-color: rgb(255, 255, 255);
+    text-align: center;
+    color: darkred;
+    font-size: 35px;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    }
+ 
+    h1 {
+      animation: aparecer 1.5s ease forwards;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(80px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+.conclusao ul {
+     padding-left: 25px;
+    margin-top: 10px;
+    line-height: 1.6;
+    }
+
+    .card {
+    min-width: 260px;
+    background: #f7fae3;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.3s;}
+
+    
+    html { scroll-behavior: smooth; }
+</style>
+
+<!-- MENU DO TOPO -->
+<nav class="menu-topo">
+  <div class="menu-container">
+    <div class="logo">Ouvi</div>
+    <ul>
+      <li><a href="Ouvir.html">Principal</a></li>
+      <li><a href="#Internacional">Internacional</a></li>
+      <li><a href="#Nacional">Nacional</a></li>
+      <li><a href="#Gospel">Gospel</a></li>
+      <li><a href="#Bandas">Bandas</a></li>
+      <li><a href="#MPB">MPB</a></li>
+    </ul>
+  </div>
+</nav>
+
+</body>
+</html>
